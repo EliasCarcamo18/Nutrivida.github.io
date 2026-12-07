@@ -47,7 +47,7 @@ describe('Página Reserva', () => {
     fireEvent.change(screen.getByPlaceholderText('Ej: Camila Rojas'), { target: { value: 'Camila Rojas' } });
     fireEvent.change(screen.getByPlaceholderText('correo@ejemplo.cl'), { target: { value: 'camila@ejemplo.cl' } });
     fireEvent.change(screen.getByPlaceholderText('+56 9 1234 5678'), { target: { value: '+56 9 1234 5678' } });
-    fireEvent.change(inputFecha, { target: { value: '2026-11-25' } });
+    fireEvent.change(inputFecha, { target: { value: '2027-01-25' } });
     fireEvent.change(selects[1], { target: { value: '10:30 hrs' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Confirmar y Agendar Cita/i }));
@@ -57,7 +57,7 @@ describe('Página Reserva', () => {
         nombrePaciente: 'Camila Rojas',
         email: 'camila@ejemplo.cl',
         telefono: '+56 9 1234 5678',
-        fechaCita: '2026-11-25 10:30 hrs',
+        fechaCita: '2027-01-25 10:30 hrs',
         servicio: 'Nut. Carolina Fuentes M. (Obesidad y síndrome metabólico)',
       });
       expect(screen.getByRole('alert')).toHaveTextContent(/Solicitud de cita enviada exitosamente/i);
@@ -74,7 +74,7 @@ describe('Página Reserva', () => {
     fireEvent.change(screen.getByPlaceholderText('Ej: Camila Rojas'), { target: { value: 'Camila Rojas' } });
     fireEvent.change(screen.getByPlaceholderText('correo@ejemplo.cl'), { target: { value: 'camila@ejemplo.cl' } });
     fireEvent.change(screen.getByPlaceholderText('+56 9 1234 5678'), { target: { value: '+56 9 1234 5678' } });
-    fireEvent.change(inputFecha, { target: { value: '2026-11-25' } });
+    fireEvent.change(inputFecha, { target: { value: '2027-01-25' } });
     fireEvent.change(selects[1], { target: { value: '09:00 hrs' } });
 
     fireEvent.click(screen.getByRole('button', { name: /Confirmar y Agendar Cita/i }));
