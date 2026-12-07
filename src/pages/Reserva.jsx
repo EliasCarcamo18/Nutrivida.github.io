@@ -33,6 +33,7 @@ export const Reserva = () => {
   const [errorConexion, setErrorConexion] = useState('');
   const [enviando, setEnviando] = useState(false);
 
+  const hoy = new Date().toISOString().split('T')[0];
   const nutricionistaActual = especialistas.find(e => e.id === especialistaSeleccionado);
 
   const cargarDisponibilidad = useCallback(async () => {
@@ -71,6 +72,8 @@ export const Reserva = () => {
     }
     if (!fecha) {
       nuevosErrores.fecha = 'Por favor, selecciona la fecha de la cita.';
+    } else if (fecha < hoy) {
+      nuevosErrores.fecha = 'No puedes agendar una cita en una fecha pasada.';
     }
     if (!hora || horasOcupadas.includes(hora)) {
       nuevosErrores.hora = 'Por favor, elige una hora disponible de la lista.';
@@ -137,46 +140,66 @@ export const Reserva = () => {
       <div className="card p-4 shadow-sm">
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Nombre Completo</label>
+            <label htmlFor="reserva-nombre" className="form-label font-weight-bold">Nombre Completo</label>
             <input
+              id="reserva-nombre"
+              name="nombrePaciente"
               type="text"
+              autoComplete="name"
               placeholder="Ej: Camila Rojas"
               className={`form-control ${errores.nombrePaciente ? 'is-invalid' : ''}`}
               value={nombrePaciente}
-              onChange={(e) => setNombrePaciente(e.target.value)}
+              onChange={(e) => {
+                setNombrePaciente(e.target.value);
+                if (errores.nombrePaciente) setErrores({ ...errores, nombrePaciente: null });
+              }}
             />
             {errores.nombrePaciente && <div className="invalid-feedback d-block">{errores.nombrePaciente}</div>}
           </div>
 
           <div className="row">
             <div className="col-md-6 mb-3">
-              <label className="form-label font-weight-bold">Correo Electrónico</label>
+              <label htmlFor="reserva-email" className="form-label font-weight-bold">Correo Electrónico</label>
               <input
+                id="reserva-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="correo@ejemplo.cl"
                 className={`form-control ${errores.email ? 'is-invalid' : ''}`}
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errores.email) setErrores({ ...errores, email: null });
+                }}
               />
               {errores.email && <div className="invalid-feedback d-block">{errores.email}</div>}
             </div>
 
             <div className="col-md-6 mb-3">
-              <label className="form-label font-weight-bold">Teléfono</label>
+              <label htmlFor="reserva-telefono" className="form-label font-weight-bold">Teléfono</label>
               <input
+                id="reserva-telefono"
+                name="telefono"
                 type="tel"
+                autoComplete="tel"
                 placeholder="+56 9 1234 5678"
                 className={`form-control ${errores.telefono ? 'is-invalid' : ''}`}
                 value={telefono}
-                onChange={(e) => setTelefono(e.target.value)}
+                onChange={(e) => {
+                  setTelefono(e.target.value);
+                  if (errores.telefono) setErrores({ ...errores, telefono: null });
+                }}
               />
               {errores.telefono && <div className="invalid-feedback d-block">{errores.telefono}</div>}
             </div>
           </div>
 
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Seleccionar Nutricionista y Servicio</label>
+            <label htmlFor="reserva-especialista" className="form-label font-weight-bold">Seleccionar Nutricionista y Servicio</label>
             <select
+              id="reserva-especialista"
+              name="especialista"
               className="form-select"
               value={especialistaSeleccionado}
               onChange={(e) => {
@@ -193,22 +216,33 @@ export const Reserva = () => {
           </div>
 
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Fecha de Atención</label>
+            <label htmlFor="reserva-fecha" className="form-label font-weight-bold">Fecha de Atención</label>
             <input
+              id="reserva-fecha"
+              name="fecha"
               type="date"
+              min={hoy}
               className={`form-control ${errores.fecha ? 'is-invalid' : ''}`}
               value={fecha}
-              onChange={(e) => setFecha(e.target.value)}
+              onChange={(e) => {
+                setFecha(e.target.value);
+                if (errores.fecha) setErrores({ ...errores, fecha: null });
+              }}
             />
             {errores.fecha && <div className="invalid-feedback d-block">{errores.fecha}</div>}
           </div>
 
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Horarios Disponibles para este Especialista</label>
+            <label htmlFor="reserva-hora" className="form-label font-weight-bold">Horarios Disponibles para este Especialista</label>
             <select
+              id="reserva-hora"
+              name="hora"
               className={`form-select ${errores.hora ? 'is-invalid' : ''}`}
               value={hora}
-              onChange={(e) => setHora(e.target.value)}
+              onChange={(e) => {
+                setHora(e.target.value);
+                if (errores.hora) setErrores({ ...errores, hora: null });
+              }}
             >
               <option value="">-- Selecciona una hora disponible --</option>
               {nutricionistaActual.horarios.map((h, i) => {

@@ -33,7 +33,7 @@ export const Login = () => {
     const nuevosErrores = {};
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email) {
+    if (!email.trim()) {
       nuevosErrores.email = 'Por favor, ingresa tu correo electrónico.';
     } else if (!emailRegex.test(email)) {
       nuevosErrores.email = 'El correo debe incluir un "@" y un dominio válido. Ejemplo: usuario@ejemplo.com';
@@ -61,9 +61,12 @@ export const Login = () => {
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Correo Electrónico</label>
+            <label htmlFor="login-email" className="form-label font-weight-bold">Correo Electrónico</label>
             <input
+              id="login-email"
+              name="email"
               type="email"
+              autoComplete="email"
               className={`form-control ${errores.email ? 'is-invalid' : ''}`}
               placeholder="Ejemplo: paciente@nutrivida.cl"
               value={email}
@@ -76,9 +79,12 @@ export const Login = () => {
           </div>
 
           <div className="mb-3">
-            <label className="form-label font-weight-bold">Contraseña</label>
+            <label htmlFor="login-password" className="form-label font-weight-bold">Contraseña</label>
             <input
+              id="login-password"
+              name="password"
               type="password"
+              autoComplete="current-password"
               className={`form-control ${errores.password ? 'is-invalid' : ''}`}
               placeholder="••••••••"
               value={password}

@@ -18,7 +18,7 @@ export const Registro = () => {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email) {
+    if (!formData.email.trim()) {
       nuevosErrores.email = 'Por favor, ingresa tu correo electrónico.';
     } else if (!emailRegex.test(formData.email)) {
       nuevosErrores.email = 'Escribe un correo válido con formato usuario@dominio.com';
@@ -58,37 +58,55 @@ export const Registro = () => {
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
-            <label className="form-label">Nombre Completo</label>
+            <label htmlFor="reg-nombre" className="form-label">Nombre Completo</label>
             <input
+              id="reg-nombre"
+              name="nombre"
               type="text"
+              autoComplete="name"
               className={`form-control ${errores.nombre ? 'is-invalid' : ''}`}
               placeholder="Ejemplo: María González"
               value={formData.nombre}
-              onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, nombre: e.target.value });
+                if (errores.nombre) setErrores({ ...errores, nombre: null });
+              }}
             />
             {errores.nombre && <div className="invalid-feedback d-block">{errores.nombre}</div>}
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Correo Electrónico</label>
+            <label htmlFor="reg-email" className="form-label">Correo Electrónico</label>
             <input
+              id="reg-email"
+              name="email"
               type="email"
+              autoComplete="email"
               className={`form-control ${errores.email ? 'is-invalid' : ''}`}
               placeholder="Ejemplo: paciente@ejemplo.com"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, email: e.target.value });
+                if (errores.email) setErrores({ ...errores, email: null });
+              }}
             />
             {errores.email && <div className="invalid-feedback d-block">{errores.email}</div>}
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Contraseña</label>
+            <label htmlFor="reg-password" className="form-label">Contraseña</label>
             <input
+              id="reg-password"
+              name="password"
               type="password"
+              autoComplete="new-password"
               className={`form-control ${errores.password ? 'is-invalid' : ''}`}
               placeholder="Mínimo 6 caracteres"
               value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              onChange={(e) => {
+                setFormData({ ...formData, password: e.target.value });
+                if (errores.password) setErrores({ ...errores, password: null });
+              }}
             />
             {errores.password && <div className="invalid-feedback d-block">{errores.password}</div>}
           </div>
